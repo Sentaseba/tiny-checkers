@@ -56,7 +56,7 @@ def gen(S):
      elif t>=28:res.append(((p,t),fl((m^(1<<p),k|(1<<t),e,ek)),900))
      else:res.append(((p,t),fl((m^(1<<p)|(1<<t),k,e,ek)),MV[t]-MV[p]))
  return res,False
-TT={};ND=0;BUD=8500
+TT={};ND=0;BUD=5000
 class TO(Exception):pass
 def srch(S,d,a,b,nc,tp):
  global ND;ND+=1
