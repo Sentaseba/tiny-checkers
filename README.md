@@ -11,11 +11,14 @@ another, until the env answers `done`.
 - Bitboards over the 32 dark squares, with move tables built at startup:
   compulsory captures and multi-jumps, crowning ends a man's move, exactly
   the English draughts the env serves.
-- Negamax alpha-beta with a transposition table, iterative deepening under
-  a fixed node budget (never a clock, so a replay plays the same moves),
-  capture quiescence, and move ordering by victim value and advancement.
+- Negamax alpha-beta (principal-variation search) with a transposition
+  table, iterative deepening under a fixed node budget (never a clock, so
+  a replay plays the same moves), capture quiescence with capture
+  extension, and move ordering by the table's best move, victim value and
+  advancement.
 - The evaluation weighs material (a king worth three men), each man's
-  advance and back-rank guard duty, and king centrality.
+  advance and back-rank guard duty, king centrality, and the difference
+  in the two sides' mobility — blockade pressure is how games are won.
 
 ## Layout
 
