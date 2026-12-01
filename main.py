@@ -81,27 +81,33 @@ def gen(S):
    t=N[p][d]
    if t>=0 and not(occ>>t)&1:res.append(((p,t),(rev(e),rev(ek),rev(m),rev(k^(1<<p)|(1<<t))),KV[t]-KV[p]))
  return res,False
-TT={};ND=0;BUD=9000
+TT={};ND=0;BUD=8000
 class TO(Exception):pass
 def srch(S,d,a,b,nc,tp):
  global ND;ND+=1
  if ND>BUD:raise TO
  if nc>=40 or tp>=400:return 0
- if d>=2:
-  en=TT.get(S)
-  if en and en[0]>=d:
-   v,f=en[1],en[2]
-   if f==0:return v
-   if f==1:a=max(a,v)
-   else:b=min(b,v)
-   if a>=b:return v
+ en=TT.get(S)
+ if en and en[0]>=d:
+  v,f=en[1],en[2]
+  if f==0:return v
+  if f==1:a=max(a,v)
+  else:b=min(b,v)
+  if a>=b:return v
  mv,cap=gen(S)
  if not mv:return-100000-d
  if d<=0 and not cap:return ev(S)
  mv.sort(key=lambda z:-z[2])
- best=-10**9;bp=None;aa=a
+ if en and en[3]:
+  for i,z in enumerate(mv):
+   if z[0]==en[3]:mv.insert(0,mv.pop(i));break
+ best=-10**9;bp=None;aa=a;fst=True
+ nd=d-(0 if cap else 1)if d>0 else 0;ncc=0 if cap else nc+1
  for path,S2,_ in mv:
-  v=-srch(S2,d-1 if d>0 else 0,-b,-a,0 if cap else nc+1,tp+1)
+  if fst:v=-srch(S2,nd,-b,-a,ncc,tp+1);fst=False
+  else:
+   v=-srch(S2,nd,-a-1,-a,ncc,tp+1)
+   if a<v<b:v=-srch(S2,nd,-b,-a,ncc,tp+1)
   if v>best:best,bp=v,path
   if v>a:a=v
   if a>=b:break
